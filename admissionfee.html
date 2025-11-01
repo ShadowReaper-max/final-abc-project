@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment Successful — ABC Foundation</title>
+  <style>
+    /* Reset + box-sizing */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* Background */
+    body {
+      background-image: url('purple mountain.jpg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover; /* responsive */
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #fff;
+    }
+
+    /* Content container */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(0,0,0,0.45); /* subtle overlay for readability */
+      border-radius: 12px;
+      padding: clamp(18px, 4vw, 36px);
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    /* Badge (the "Completed Successfully" pill) */
+    .badge {
+      display: inline-block;
+      padding: clamp(8px, 1.8vw, 16px) clamp(18px, 4vw, 36px);
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 3.2vw, 1.4rem);
+      color: #fff;
+      background: linear-gradient(90deg, #28a745 0%, #218838 100%);
+      transform-origin: center;
+      animation: badgePop 900ms ease-in 150ms both;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    }
+
+    @keyframes badgePop {
+      0%   { transform: scale(0.88); filter: brightness(1.05); }
+      50%  { transform: scale(1.06); background: linear-gradient(90deg,#ffb347 0%, #ff7e5f 60%); }
+      100% { transform: scale(1); background: linear-gradient(90deg,#e74c3c 0%, #c0392b 100%); }
+    }
+
+    /* Message */
+    .message {
+      margin: clamp(12px, 2.5vw, 20px) 0 0;
+      font-size: clamp(1rem, 2.6vw, 1.25rem);
+      line-height: 1.45;
+      color: #fff;
+    }
+
+    .sub {
+      margin-top: 6px;
+      font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+      opacity: 0.95;
+    }
+
+    /* Controls (optional links/buttons) */
+    .controls {
+      margin-top: clamp(16px, 3vw, 28px);
+      display: flex;
+      gap: 12px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      background: #000;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 180px;
+      transition: transform .12s ease, opacity .12s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+
+    .btn:active { transform: translateY(1px); opacity: 0.92; }
+    .btn:focus { outline: 3px solid rgba(255,255,255,0.16); outline-offset: 3px; }
+
+    /* Student id display */
+    #studentId {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+      word-break: break-word;
+    }
+
+    /* Layout for larger screens */
+    @media (min-width: 640px) {
+      .controls { flex-direction: row; }
+    }
+
+    /* Small tweaks for very narrow screens */
+    @media (max-width: 360px) {
+      .container { padding: 14px; }
+      .badge { padding: 8px 14px; font-size: 0.95rem; }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="container" role="main" aria-labelledby="title">
+    <div id="title" class="badge">Completed Successfully</div>
+
+    <p class="message" id="message">
+      Thank you for your payment. Your transaction has been successfully processed.
+    </p>
+    <p class="sub">You are now a student of ABC foundation.</p>
+
+  
+
+    <div id="studentId" aria-atomic="true"></div>
+  </main>
+
+  <script>
+    // Generate a short unique student id when the user clicks.
+    (function () {
+      const btn = document.getElementById('getIdBtn');
+      const out = document.getElementById('studentId');
+      let generated = null;
+
+      function makeId() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let s = '';
+        for (let i = 0; i < 6; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+        return 'STU-' + s;
+      }
+
+      btn.addEventListener('click', function () {
+        if (generated) return;
+        generated = makeId();
+        out.textContent = 'Your student ID is: ' + generated;
+        btn.disabled = true;
+        btn.textContent = 'ID generated';
+        try { sessionStorage.setItem('studentId', generated); } catch (e) {}
+      });
+
+      // If an ID was already generated in the same session, restore it
+      try {
+        const prev = sessionStorage.getItem('studentId');
+        if (prev) {
+          generated = prev;
+          out.textContent = 'Your student ID is: ' + generated;
+          btn.disabled = true;
+          btn.textContent = 'ID generated';
+        }
+      } catch (e) { /* ignore storage errors */ }
+    })();
+  </script>
+</body>
+</html>

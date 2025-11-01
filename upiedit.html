@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Payment Successful</title>
+  <style>
+    /* Basic reset and typography */
+    *,*::before,*::after { box-sizing: border-box; }
+    html,body { height:100%; margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#fff; }
+
+    /* Full-screen centered layout */
+    body {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      background-image: url('purple mountain.jpg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover; /* responsive background */
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Content container for contrast and readable layout */
+    .container {
+      width:100%;
+      max-width:760px;
+      background: rgba(0,0,0,0.45);
+      padding:28px;
+      border-radius:12px;
+      text-align:center;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+    }
+
+    /* Success badge (responsive and accessible) */
+    .badge {
+      display:inline-block;
+      padding:10px 22px;
+      border-radius:999px;
+      font-weight:600;
+      font-size: clamp(1rem, 3.2vw, 1.25rem);
+      color:#fff;
+      background: linear-gradient(90deg,#2ecc71 0%, #27ae60 100%);
+      transform-origin:center;
+      animation: upi 900ms ease-in 150ms both;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    @keyframes upi {
+      0% {
+        transform: scale(0.88);
+        filter: brightness(1.05);
+      }
+      50% {
+        transform: scale(1.07);
+        background: linear-gradient(90deg,#ffb347 0%, #ff7e5f 60%);
+      }
+      100% {
+        transform: scale(1);
+        background: linear-gradient(90deg,#e74c3c 0%, #c0392b 100%);
+      }
+    }
+
+    h2.message {
+      margin:18px 0 8px;
+      font-size: clamp(1rem, 2.6vw, 1.25rem);
+      font-weight:500;
+      line-height:1.4;
+    }
+
+    /* Button and link styles */
+    .controls {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      margin-top:18px;
+    }
+
+    .button {
+      -webkit-tap-highlight-color: transparent;
+      display:inline-block;
+      padding:12px 18px;
+      font-size:1rem;
+      border-radius:10px;
+      border: none;
+      background-color: #000;
+      color:#fff;
+      cursor:pointer;
+      width:100%;
+      max-width:320px;
+      transition: transform .12s ease, opacity .12s ease;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+    }
+
+    .button:active { transform: translateY(1px); opacity:0.92; }
+    .button:disabled { opacity:0.6; cursor:not-allowed; }
+
+    a.link {
+      color: #fff;
+      text-decoration: underline;
+      font-size: 1rem;
+    }
+
+    /* result ID area */
+    #ah {
+      margin-top:12px;
+      font-weight:600;
+      font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+      word-break:break-word;
+    }
+
+    /* Responsive tweaks */
+    @media(min-width:640px){
+      .controls { flex-direction:row; gap:16px; justify-content:center; }
+      .button { width:auto; }
+    }
+
+    @media(max-width:360px){
+      .container { padding:18px; }
+      .badge { padding:8px 14px; font-size: 0.95rem; }
+    }
+
+    /* Focus styles for accessibility */
+    .button:focus, a.link:focus {
+      outline: 3px solid rgba(255,255,255,0.18);
+      outline-offset: 4px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="title">
+    <div style="height:8px" aria-hidden="true"></div>
+
+    <div class="badge" id="title" aria-hidden="false">Completed Successfully</div>
+
+    <h2 class="message">Thank you for your payment. Your transaction has been successfully processed.</h2>
+
+    <div class="controls" aria-live="polite">
+      <button id="getIdBtn" class="button" type="button" aria-describedby="ah" onclick="generateStudentId()">
+        Click here to get the User ID
+      </button>
+
+      <a class="link" href="index.html" aria-label="Go to login page">Go to login page</a>
+    </div>
+
+    <div id="ah" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script>
+    // Generate a short unique student id when the user clicks.
+    // The id is shown once and the button is disabled to avoid accidental duplicates.
+    (function(){
+      const btn = document.getElementById('getIdBtn');
+      const out = document.getElementById('ah');
+      let generated = null;
+
+      function makeId() {
+        // 6-character alphanumeric id (uppercase)
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // avoid ambiguous chars
+        let s = '';
+        for (let i = 0; i < 6; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+        return 'STU-' + s;
+      }
+
+      window.generateStudentId = function generateStudentId(){
+        if (generated) return;
+        generated = makeId();
+        out.textContent = 'Your student ID is: ' + generated;
+        btn.disabled = true;
+        btn.textContent = 'ID generated';
+        // Optionally store in sessionStorage for later retrieval on the site:
+        try { sessionStorage.setItem('studentId', generated); } catch(e){}
+      };
+
+      // If an ID was previously generated in this session, show it
+      try {
+        const prev = sessionStorage.getItem('studentId');
+        if (prev) {
+          generated = prev;
+          out.textContent = 'Your student ID is: ' + generated;
+          btn.disabled = true;
+          btn.textContent = 'ID generated';
+        }
+      } catch(e){ /* ignore storage errors */ }
+
+    })();
+  </script>
+</body>
+</html>

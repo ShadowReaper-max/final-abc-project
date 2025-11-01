@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- responsive viewport (already present, kept) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABC foundation — Choose Subject</title>
+    <style>
+      :root{
+        --bg-color: #6a4aa3;
+        --text-color: #fff;
+        --accent: #000;
+        --max-width: 1100px;
+        --gap: 1rem;
+      }
+
+      /* Basic reset + box-sizing */
+      *, *::before, *::after { box-sizing: border-box; }
+      html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; font-size: 16px; }
+      body {
+        margin: 0;
+        color: var(--text-color);
+        background-color: var(--bg-color);
+        /* background image made responsive */
+        background-image: url('purple mountain.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        min-height: 100vh;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+        padding: 1.25rem;
+      }
+
+      /* main container that centers content and provides side padding */
+      .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        background: rgba(0,0,0,0.35); /* subtle overlay for readability */
+        padding: 1.25rem;
+        border-radius: 10px;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 0.75rem;
+      }
+
+      /* responsive heading sizes */
+      h1.site-title {
+        margin: 0;
+        font-size: clamp(1.75rem, 6vw, 4.5rem); /* scales from mobile -> desktop */
+        line-height: 1.05;
+        letter-spacing: 1px;
+      }
+
+      h2.section-title {
+        margin: 0.75rem 0 1rem;
+        font-size: clamp(1.125rem, 3vw, 2rem);
+        text-align: center;
+      }
+
+      /* form and subject list */
+      form {
+        margin-top: 0.75rem;
+      }
+
+      /* grid that automatically fits items (mobile-first: 1 column) */
+      .subjects {
+        display: grid;
+        gap: var(--gap);
+        grid-template-columns: 1fr;
+      }
+
+      /* Each subject row */
+      .subject {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.6rem;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.03);
+      }
+
+      /* left side: label + checkbox aligned */
+      .subject-left {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .subject input[type="checkbox"] {
+        /* make the checkbox easier to tap */
+        width: 1.35rem;
+        height: 1.35rem;
+        cursor: pointer;
+      }
+
+      .subject label {
+        font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+        cursor: pointer;
+      }
+
+      .fee {
+        font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+        opacity: 0.95;
+      }
+
+      /* Result area */
+      .result-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 1rem;
+        padding: 0.75rem;
+      }
+
+      .result-row .total-label {
+        font-size: clamp(1.05rem, 2.1vw, 1.5rem);
+      }
+
+      .result-row .total-value {
+        font-size: clamp(1.25rem, 3vw, 2rem);
+        font-weight: 700;
+      }
+
+      /* Payment link styled as button */
+      .pay-btn {
+        display: inline-block;
+        text-decoration: none;
+        color: var(--text-color);
+        background: var(--accent);
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        border: 2px solid rgba(255,255,255,0.08);
+        font-size: 1rem;
+        text-align: center;
+        margin-top: 1rem;
+      }
+
+      /* Make the pay button full-width on small screens for easier tapping */
+      .pay-container {
+        margin-top: 0.5rem;
+      }
+
+      /* Larger screens: show subjects in two columns */
+      @media (min-width: 640px) {
+        .subjects { grid-template-columns: 1fr 1fr; }
+      }
+
+      /* Desktop: three columns if space allows */
+      @media (min-width: 1000px) {
+        .subjects { grid-template-columns: repeat(3, 1fr); }
+      }
+
+      /* On larger screens keep the pay-btn inline and not full width */
+      @media (min-width: 640px) {
+        .pay-btn { display: inline-block; min-width: 240px; }
+        .pay-container { text-align: right; }
+      }
+
+      /* Accessibility: focus styles */
+      a:focus, button:focus, input:focus, label:focus {
+        outline: 3px solid rgba(255,255,255,0.2);
+        outline-offset: 2px;
+      }
+
+      /* small tweaks for printed or very narrow screens */
+      @media (max-width: 360px) {
+        .subject { padding: 0.5rem; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1 class="site-title">ABC foundation</h1>
+        <h2 class="section-title">Choose subject</h2>
+      </header>
+
+      <form id="subjectsForm" aria-label="Choose subjects and view total fees">
+        <div class="subjects">
+          <div class="subject">
+            <div class="subject-left">
+              <input id="math" type="checkbox" data-fee="700" aria-labelledby="mathLabel" />
+              <label id="mathLabel" for="math">Math</label>
+            </div>
+            <div class="fee">Total fees required ₹700</div>
+          </div>
+
+          <div class="subject">
+            <div class="subject-left">
+              <input id="science" type="checkbox" data-fee="700" aria-labelledby="scienceLabel" />
+              <label id="scienceLabel" for="science">Science</label>
+            </div>
+            <div class="fee">Total fees required ₹700</div>
+          </div>
+
+          <div class="subject">
+            <div class="subject-left">
+              <input id="social" type="checkbox" data-fee="700" aria-labelledby="socialLabel" />
+              <label id="socialLabel" for="social">Social Science</label>
+            </div>
+            <div class="fee">Total fees required ₹700</div>
+          </div>
+
+          <div class="subject">
+            <div class="subject-left">
+              <input id="computer" type="checkbox" data-fee="700" aria-labelledby="computerLabel" />
+              <label id="computerLabel" for="computer">Computer</label>
+            </div>
+            <div class="fee">Total fees required ₹700</div>
+          </div>
+
+          <div class="subject">
+            <div class="subject-left">
+              <input id="english" type="checkbox" data-fee="700" aria-labelledby="englishLabel" />
+              <label id="englishLabel" for="english">English</label>
+            </div>
+            <div class="fee">Total fees required ₹700</div>
+          </div>
+
+          <div class="subject">
+            <div class="subject-left">
+              <input id="bengali" type="checkbox" data-fee="700" aria-labelledby="bengaliLabel" />
+              <label id="bengaliLabel" for="bengali">Bengali & Sanskrit</label>
+            </div>
+            <div class="fee">Total fees required ₹700</div>
+          </div>
+        </div>
+      </form>
+
+      <div class="result-row" aria-live="polite">
+        <div class="total-label">Total fees to pay:</div>
+        <div class="total-value" id="result">₹0</div>
+      </div>
+
+      <div class="pay-container">
+        <a class="pay-btn" href="admissionFee.html" id="payButton" role="button">Click here to pay the money</a>
+      </div>
+    </div>
+
+    <script>
+      // Mobile-first, accessible JS to compute total fees.
+      (function(){
+        const form = document.getElementById('subjectsForm');
+        const resultEl = document.getElementById('result');
+
+        // initial fee
+        let fee = 0;
+
+        // helper to format as currency (simple ₹)
+        function formatRupee(n){
+          return '₹' + n;
+        }
+
+        // update displayed total
+        function updateDisplay() {
+          resultEl.textContent = formatRupee(fee);
+        }
+
+        // handle checkbox change
+        form.addEventListener('change', function(e){
+          const target = e.target;
+          if (target && target.type === 'checkbox' && target.dataset && target.dataset.fee) {
+            const amount = Number(target.dataset.fee) || 0;
+            if (target.checked) fee += amount;
+            else fee -= amount;
+            // ensure non-negative
+            if (fee < 0) fee = 0;
+            updateDisplay();
+          }
+        });
+
+        // initialize (in case any checkboxes are pre-checked)
+        document.querySelectorAll('#subjectsForm input[type="checkbox"]').forEach(cb => {
+          if (cb.checked) fee += Number(cb.dataset.fee) || 0;
+        });
+        updateDisplay();
+      })();
+    </script>
+  </body>
+</html>
